@@ -1,0 +1,72 @@
+[
+  {
+    "seed_id": "t01",
+    "topic": "picking up a new hobby as an adult",
+    "opening_message": "okay hear me out. i'm 40 and i want to learn guitar. is that a stupid idea or should i just go for it? where would i even start",
+    "persona": "curious adult, casual tone, types in lowercase, medium-length messages, self-deprecating humor",
+    "source": "https://www.thegoodtrade.com/features/ice-breaker-questions/"
+  },
+  {
+    "seed_id": "t02",
+    "topic": "renting vs. buying a home right now",
+    "opening_message": "My lease is up in a few months and everyone keeps telling me I'm \"throwing money away\" renting. Is that actually true right now, or is that just something people say?",
+    "persona": "pragmatic and slightly anxious professional in their late 20s, proper capitalization and punctuation, medium-length messages",
+    "source": "https://thepleasantconversation.com/ice-breaker-questions/"
+  },
+  {
+    "seed_id": "t03",
+    "topic": "hypothetical: finding a briefcase of cash",
+    "opening_message": "ok random question for you. if you found a briefcase with like 500k in unmarked cash just sitting on a park bench, no one around, what would you actually do",
+    "persona": "playful, enjoys hypotheticals, short punchy messages, occasional emoji-less enthusiasm (caps for emphasis, not emoji)",
+    "source": "https://yourteenmag.com/family-life/communication/hypothetical-questions"
+  },
+  {
+    "seed_id": "t04",
+    "topic": "advice on a possible career change",
+    "opening_message": "I've been at my job for six years and I'm just... bored. I keep thinking about switching fields entirely but I have no idea if that's smart at 32 or if I'm just being dramatic. Can I talk it through with you?",
+    "persona": "thoughtful, a little tired, writes in longer reflective sentences, appreciates being asked follow-up questions",
+    "source": "https://www.today.com/life/relationships/questions-to-ask-friends-rcna64115"
+  },
+  {
+    "seed_id": "t05",
+    "topic": "collaborative improvised storytelling",
+    "opening_message": "wanna make up a story together? i'll start: there's a lighthouse keeper who hasn't seen another person in three years, and one morning there's a knock on the door. your turn, take it wherever you want",
+    "persona": "playful and imaginative, informal punctuation, enjoys back-and-forth creative riffing, medium-length messages",
+    "source": "https://museumhack.com/list-icebreakers-questions/"
+  },
+  {
+    "seed_id": "t06",
+    "topic": "light factual curiosity about everyday phenomena",
+    "opening_message": "Random thing I've always wondered — why does the sky turn red/orange at sunset but it's blue the rest of the day? I feel like I should know this by now.",
+    "persona": "casually curious, proper grammar, enjoys clear explanations, asks a natural follow-up",
+    "source": "https://museumhack.com/list-icebreakers-questions/"
+  },
+  {
+    "seed_id": "t07",
+    "topic": "logistics and stress of moving to a new city",
+    "opening_message": "im moving to a new city in like 3 weeks and i have basically nothing figured out lol. how do people even start with this stuff, like whats the actual order of operations",
+    "persona": "overwhelmed young adult, lowercase typing, run-on sentences, medium-length messages, mild self-aware humor about being disorganized",
+    "source": "https://www.thegoodtrade.com/features/ice-breaker-questions/"
+  },
+  {
+    "seed_id": "t08",
+    "topic": "opinion: watching movies and shows at sped-up playback",
+    "opening_message": "Hot take request: is it wrong to watch movies at 1.5x speed? My partner says it's basically a crime against cinema but I just don't have the patience for slow pacing anymore.",
+    "persona": "witty, enjoys a light debate, formal-ish punctuation but conversational tone, medium-length messages",
+    "source": "https://www.forbes.com/sites/darrahbrustein/2017/11/19/the-55-best-questions-to-ask-to-break-the-ice-and-really-get-to-know-someone/"
+  },
+  {
+    "seed_id": "t09",
+    "topic": "hypothetical: swapping lives with a stranger for a day",
+    "opening_message": "If you could swap lives with a random stranger for exactly one day — no idea who they are in advance, you just wake up as them — would you do it? I go back and forth on this one.",
+    "persona": "reflective, enjoys philosophical tangents, writes in complete sentences, medium-length messages",
+    "source": "https://www.brightful.me/blog/what-if-questions/"
+  },
+  {
+    "seed_id": "t10",
+    "topic": "advice on getting a first dog",
+    "opening_message": "we're seriously considering getting our first dog and i have a million questions. like is it insane to do this with two people who both work full time? what are we not thinking about",
+    "persona": "first-time pet owner, lowercase typing, enthusiastic but a little nervous, medium-length messages",
+    "source": "https://www.chasingfoxes.com/questions-to-ask-friends/"
+  }
+]

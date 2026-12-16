@@ -1,0 +1,40 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  leaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      # The whole history, not just the pushed commits: a range scan breaks on a
+      # repository's first commit and after a force-push.
+      - name: gitleaks (full history)
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz \
+            | tar xz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --redact -v
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python scripts/leak_scan.py
+
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # GitHub bills macOS runners on private repositories; public ones run free.
+        os: ${{ github.event.repository.private && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest", "macos-14"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: uv sync --python 3.12
+      - run: uv run ruff check .
+      # Installs the pinned agent, so the end-to-end rehearsal with the stub model runs
+      # too (chat and essay everywhere; the code setting, with its sandbox canary, on macOS).
+      - run: uv run aic install-agent
+      - run: uv run pytest -q

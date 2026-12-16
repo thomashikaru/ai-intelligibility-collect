@@ -1,0 +1,22 @@
+# What the paper's collection cost, per model (list-price estimates from each run's
+# meta.json, simulator included; vendor bills can differ slightly). `aic estimate` shows
+# these beside its own projection. Totals are for the paper's matrix: 10 chat runs,
+# 5 code runs, 70 essays per model.
+#
+#   chat_usd, code_usd, essay_usd   total for that setting
+#
+# Small open models (Llama, OLMo) were served locally and cost nothing.
+measured:
+  fable-5: {chat_usd: 8.35, code_usd: 39.98, essay_usd: 3.65}
+  gemini-4-argon: {chat_usd: 3.37, code_usd: 18.94, essay_usd: 1.01}
+  gemini-4-carbon: {chat_usd: 4.29, code_usd: 24.18, essay_usd: 1.53}
+  gemini-4-hydrogen: {chat_usd: 2.04, code_usd: 5.18, essay_usd: 0.72}
+  gemini-4-neon: {chat_usd: 3.71, code_usd: 14.13, essay_usd: 1.84}
+  glm-5: {chat_usd: 0.98, code_usd: 29.59, essay_usd: 0.11}
+  gpt-5-6-luna: {chat_usd: 0.64, code_usd: 0.53, essay_usd: 0.04}
+  gpt-5-6-sol: {chat_usd: 2.42, code_usd: 6.49, essay_usd: 0.73}
+  gpt-5-6-terra: {chat_usd: 1.67, code_usd: 3.32, essay_usd: 0.36}
+  kimi-k2-5: {chat_usd: 0.74, code_usd: 12.36, essay_usd: 0.09}
+  opus-5: {chat_usd: 5.21, code_usd: 53.53, essay_usd: 3.04}
+  opus-5-5: {chat_usd: 3.23, code_usd: 12.35, essay_usd: 2.05}
+  sonnet-5: {chat_usd: 2.16, code_usd: 15.22, essay_usd: 1.01}

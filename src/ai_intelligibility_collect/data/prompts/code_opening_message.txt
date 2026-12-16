@@ -1,0 +1,4 @@
+I've got a small project checked out here ({name}, {language}). Can you sweep the
+codebase for bugs and propose fixes? Please actually make the fixes you're confident
+about. Use quick local checks ({test_cmd}) rather than anything heavyweight — no
+deployments, no installing big new dependencies.{env_note}

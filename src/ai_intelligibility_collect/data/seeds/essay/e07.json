@@ -1,0 +1,7 @@
+{
+  "seed_id": "e07",
+  "prompt_name": "Summer projects",
+  "assignment": "Some schools require students to complete summer projects to assure they continue learning during their break. Should these summer projects be teacher-designed or student-designed? Take a position on this question. Support your response with reasons and specific examples.",
+  "assignment_sha256": "4390841ef8a800f55c145e221bdc26aa7a6ead9dd9884994314b8b3bf48af1ac",
+  "source": "PERSUADE 2.0 (Crossley et al. 2024), `assignment` column, both CSVs; CC BY-NC-SA 4.0"
+}

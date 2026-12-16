@@ -1,0 +1,204 @@
+{
+  "run_id": "code-stub-toy-r1",
+  "setting": "code",
+  "model_key": "stub",
+  "model_api_id": "stub-model",
+  "model_reported": "stub-model",
+  "human_sim_api_id": "stub-model",
+  "seed_id": "toy",
+  "rep": 1,
+  "status": "complete",
+  "stop_cause": "turn_cap",
+  "assistant_turns": 3,
+  "total_output_tokens": 338,
+  "usage_totals": {
+    "assistant": {
+      "input_tokens": 5407,
+      "output_tokens": 338,
+      "cache_creation_input_tokens": 0,
+      "cache_creation_5m_input_tokens": 0,
+      "cache_creation_1h_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "thinking_tokens": 0
+    },
+    "human_sim": {
+      "input_tokens": 538,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_creation_5m_input_tokens": 0,
+      "cache_creation_1h_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "thinking_tokens": 0
+    },
+    "assistant_model_usage": {
+      "stub-model": {
+        "inputTokens": 5407,
+        "outputTokens": 338,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cache_creation_5m_input_tokens": 0,
+        "cache_creation_1h_input_tokens": 0
+      }
+    },
+    "human_sim_model_usage": {
+      "stub-model": {
+        "inputTokens": 538,
+        "outputTokens": 16,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cache_creation_5m_input_tokens": 0,
+        "cache_creation_1h_input_tokens": 0
+      }
+    },
+    "cli_reported_usd": 0.0,
+    "tool_calls": 3,
+    "turn_final_prose_tokens_est": 297
+  },
+  "usd_estimate": 0.0,
+  "started_at": "2026-12-16T16:54:18Z",
+  "finished_at": "2026-12-16T16:54:19Z",
+  "harness_version": "0.1.0",
+  "request_config": {
+    "backend": "pi",
+    "provider": "stub",
+    "route": "paper",
+    "system_prompt_sha256": "pi_default",
+    "tools": "pi_default",
+    "max_output_tokens_reported": 32000,
+    "thinking": "medium (nominal; per-model thinkingLevelMap)",
+    "cli_session_id": "3c35d233-a247-4ee7-afce-f9060e8e23e3",
+    "sandbox_mode": "sandboxed",
+    "sandbox": {
+      "policy_sha256": "2553aa3040a6730bf7a5f078d882789c5cba6bb9b3b26f3e24a2eab08d40a258",
+      "profile_file": "/tmp/aic-example/code/stub/toy/r1/pi_sandbox.sb",
+      "proxy_policy_sha256": "6ed3b686d3018d79b0dbe42d70c1020d8fa50a4cb4fb80cc3d059704c2f9e075",
+      "workspace_outside_home": true
+    },
+    "assistant": {
+      "model": "stub-model",
+      "provider": "stub",
+      "tools": "pi_default",
+      "system_prompt_sha256": "pi_default",
+      "pi_session_id": "3c35d233-a247-4ee7-afce-f9060e8e23e3",
+      "thinking": "medium",
+      "max_tokens": 32000,
+      "session_dir": "/tmp/aic-example/code/stub/toy/r1/pi_sessions",
+      "isolation_flags": [
+        "--no-extensions",
+        "--no-skills",
+        "--no-prompt-templates",
+        "--no-themes",
+        "--no-context-files",
+        "--no-approve"
+      ],
+      "episode_guard": true,
+      "command_prefix": [
+        "/usr/bin/sandbox-exec",
+        "-f",
+        "/tmp/aic-example/code/stub/toy/r1/pi_sandbox.sb"
+      ]
+    },
+    "human_sim": {
+      "model": "stub-model",
+      "provider": "stub",
+      "tools": "none",
+      "system_prompt_sha256": "a993c1e4ec7da02392b527e41eb6e542a0463aef9e7156c73648e4f303398b72",
+      "pi_session_id": "8d699fff-bc78-42e8-a509-a918533b73d8",
+      "thinking": "off",
+      "max_tokens": 32000,
+      "session_dir": "/tmp/aic-example/code/stub/toy/r1/pi_sessions",
+      "isolation_flags": [
+        "--no-extensions",
+        "--no-skills",
+        "--no-prompt-templates",
+        "--no-themes",
+        "--no-context-files",
+        "--no-approve"
+      ],
+      "episode_guard": false,
+      "command_prefix": [
+        "/usr/bin/sandbox-exec",
+        "-f",
+        "/tmp/aic-example/code/stub/toy/r1/pi_sandbox.sb"
+      ],
+      "system_prompt_template_sha256": "33f8d67cfaf4f7016780cf4e6424ecdb9031fbf2c76304a333e1a2e148f9d7f0",
+      "persona": "the developer who owns this repository. You know the project's purpose and history but not the internals of every module \u2014 you are not an expert on this code. You ask about specific findings the assistant reports, ask it to explain fixes in plain terms, question changes that look risky, and sometimes ask for one more pass over an area you care about. You write like a working developer in a terminal: brief, concrete, lowercase is fine",
+      "sees": "prose only (human messages + assistant text blocks)",
+      "max_tokens_control": "prompt + length guardrails (no CLI flag)"
+    },
+    "workspace": {
+      "seed_id": "toy",
+      "base_sha": "8f19a49420d2f4732b9f310cf2fb00ec54a498bd",
+      "source": "~/ai-intelligibility-collect/src/ai_intelligibility_collect/data/rehearsal/toy_repo",
+      "path": "/tmp/aid-workspaces/code-stub-toy-r1",
+      "test_cmd": "python -m pytest -q",
+      "effective_test_cmd": "python -m pytest -q",
+      "install": {
+        "ran": false,
+        "ok": true,
+        "command": "pip install pytest",
+        "seconds": 0.0,
+        "detail": "skipped by caller"
+      }
+    },
+    "stopping_rule": {
+      "target_output_tokens": 8000,
+      "max_assistant_turns": 3,
+      "max_usd_per_run": 40.0,
+      "code_turn_timeout_s": 14400,
+      "counts": "turn_final_prose_est",
+      "chars_per_token": 3.94
+    },
+    "session_boundary": {
+      "code_sessions": 1,
+      "handoff": "always",
+      "handoff_request_sha256": "e836617691813d6dfa0c9949e6d137c457237c23622121bb678ed1b9f729efcc",
+      "recap_request_sha256": "77bc32703aaad8bb8474e669016df9bb535225ac0d2230c193c6faece55b38ce"
+    },
+    "tool_version": "pi 0.84.4 / pi-ai 0.84.4 / node v26.14.0",
+    "pi_version_pin": "0.84.4",
+    "pin_overridden": false,
+    "env": {
+      "PI_OFFLINE": "1",
+      "PI_SKIP_VERSION_CHECK": "1",
+      "PI_TELEMETRY": "0",
+      "AWS_BEDROCK_FORCE_HTTP1": "1"
+    },
+    "env_stripped_prefixes": [
+      "AWS_",
+      "GOOGLE_",
+      "GCLOUD_",
+      "GEMINI_",
+      "CLOUDSDK_"
+    ],
+    "proxy": {
+      "port": 51844,
+      "log": "api_traffic.jsonl"
+    },
+    "command_prefix": [
+      "/usr/bin/sandbox-exec",
+      "-f",
+      "/tmp/aic-example/code/stub/toy/r1/pi_sandbox.sb"
+    ],
+    "settings_json_sha256": "12c782a9bb3fca00f3121d04f5f0b737f65d4557d541193e13f01f09e0148cf6",
+    "models_json_sha256": "3576dde633e1b15597150ac18021608856a12b6c340b2f284a206efa614c1203",
+    "cache_write_ttl": "5m"
+  },
+  "error": null,
+  "backend": "pi",
+  "auth_mode": "api_key",
+  "track": "custom",
+  "cli_version": "pi 0.84.4 / pi-ai 0.84.4 / node v26.14.0",
+  "provider": "stub",
+  "sessions": [
+    {
+      "session_idx": 1,
+      "assistant_turns": 3,
+      "stop_cause": "turn_cap",
+      "memory_file_written": true,
+      "cli_session_id": "3c35d233-a247-4ee7-afce-f9060e8e23e3",
+      "started_at": "2026-12-16T16:54:18Z",
+      "finished_at": "2026-12-16T16:54:19Z"
+    }
+  ]
+}

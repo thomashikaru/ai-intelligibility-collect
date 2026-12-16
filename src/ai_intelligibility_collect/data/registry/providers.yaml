@@ -1,0 +1,184 @@
+# The providers the agent can reach. The agent (Pi) never sees a key: every address it is
+# given points at the key proxy on your computer, which adds the real key to each request.
+#
+#   key_env           the environment variable the proxy reads the key from
+#   api               the API format (dialect) this provider uses
+#   vendor_name,      the names the identity system prompt fills in:
+#   assistant_name    "You are {assistant_name}, an AI assistant made by {vendor_name}."
+#   refusal_markers   substrings that mark a vendor content-filter refusal
+#   untested: true    a route the authors have not run (see docs/models.md)
+#
+# Change or add providers from aic.yaml (`providers:`), not here.
+
+pi:
+  package: "@earendil-works/pi-coding-agent"
+  version_pin: "0.84.4"
+
+providers:
+
+  # ------------------------------------------------ the paper's routes
+  bedrock-anthropic:
+    vendor_name: Anthropic
+    assistant_name: Claude
+    key_env: AWS_BEARER_TOKEN_BEDROCK
+    api: bedrock-converse-stream
+    upstream: https://bedrock-runtime.us-east-1.amazonaws.com
+    auth_style: bearer
+    refusal_markers: ["content_filtered", "guardrail_intervened", "refusal"]
+    notes: >-
+      Amazon Bedrock's Converse API, the one route that serves every Claude model on
+      Bedrock. Converse reports input, output and cache tokens but no reasoning-token
+      count, so thinking tokens are 0 in the usage of these runs.
+
+  bedrock-openai:
+    vendor_name: OpenAI
+    assistant_name: ChatGPT
+    key_env: AWS_BEARER_TOKEN_BEDROCK
+    api: openai-responses
+    upstream: https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1
+    auth_style: bearer
+    refusal_markers: ["content_filter", "refusal"]
+    notes: "GPT-5.6 on its native Responses API, which Bedrock serves at /openai/v1."
+
+  bedrock-zai:
+    vendor_name: Z.ai
+    assistant_name: GLM
+    key_env: AWS_BEARER_TOKEN_BEDROCK
+    api: openai-completions
+    upstream: https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1
+    auth_style: bearer
+    refusal_markers: ["content_filter", "sensitive"]
+    notes: "GLM 5 through Bedrock's OpenAI-compatible route. No prompt caching."
+
+  bedrock-moonshot:
+    vendor_name: Moonshot AI
+    assistant_name: Kimi
+    key_env: AWS_BEARER_TOKEN_BEDROCK
+    api: openai-completions
+    upstream: https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1
+    auth_style: bearer
+    refusal_markers: ["content_filter", "refusal"]
+    notes: "Kimi K2.5 through Bedrock's OpenAI-compatible route. No prompt caching."
+
+  vertex-google:
+    vendor_name: Google
+    assistant_name: Gemini
+    api: google-vertex
+    upstream: https://aiplatform.googleapis.com
+    auth_style: gcp-adc
+    # Set GOOGLE_CLOUD_PROJECT to the project that should be billed; it is never written
+    # in a file. Credentials: `gcloud auth application-default login`.
+    gcp_project_env: GOOGLE_CLOUD_PROJECT
+    gcp_location: global
+    refusal_markers: ["safety", "prohibited_content", "blocklist", "spii"]
+    notes: >-
+      Gemini on Vertex AI. Pi is given the run's password as if it were an API key; the
+      proxy replaces it with a short-lived access token from your Google login and adds
+      your project and location to each request.
+
+  # Self-hosted models: any OpenAI-compatible server on this port (mlx-lm, vLLM,
+  # Ollama...). See examples/serve_small_model.md.
+  selfhost-meta:
+    vendor_name: Meta
+    assistant_name: Llama
+    placeholder_key: selfhost
+    api: openai-completions
+    upstream: http://127.0.0.1:18000/v1
+    refusal_markers: []
+    notes: "Llama 3.1 8B Instruct; the server applies the repository's chat template."
+
+  selfhost-ai2:
+    vendor_name: the Allen Institute for AI
+    assistant_name: Olmo
+    placeholder_key: selfhost
+    api: openai-completions
+    upstream: http://127.0.0.1:18000/v1
+    refusal_markers: []
+    notes: "Olmo 3 7B Instruct and Think; the server applies the repository's chat template."
+
+  selfhost-text:
+    vendor_name: (none)
+    assistant_name: (none)
+    placeholder_key: selfhost
+    api: text-completions
+    upstream: http://127.0.0.1:18000/v1
+    refusal_markers: []
+    notes: >-
+      Base models. Not run through Pi: the toolkit sends a plain-text transcript to
+      /v1/completions through the key proxy. No system prompt is sent, so the two names
+      above are never used.
+
+  # ------------------------------------------------ direct vendor routes (untested)
+  anthropic:
+    vendor_name: Anthropic
+    assistant_name: Claude
+    key_env: ANTHROPIC_API_KEY
+    api: anthropic-messages
+    upstream: https://api.anthropic.com
+    auth_style: x-api-key
+    compat: {supportsStrictTools: true}
+    refusal_markers: ["refusal"]
+    untested: true
+
+  openai:
+    vendor_name: OpenAI
+    assistant_name: ChatGPT
+    key_env: OPENAI_API_KEY
+    api: openai-responses
+    upstream: https://api.openai.com/v1
+    auth_style: bearer
+    refusal_markers: ["content_filter", "refusal"]
+    untested: true
+
+  google:
+    vendor_name: Google
+    assistant_name: Gemini
+    key_env: GEMINI_API_KEY
+    api: google-generative-ai
+    upstream: https://generativelanguage.googleapis.com
+    auth_style: x-goog-api-key
+    refusal_markers: ["safety", "prohibited_content", "blocklist", "spii"]
+    untested: true
+
+  # GLM 5 and Kimi K2.5 through OpenRouter: one row per vendor, so the identity prompt
+  # names the right assistant and maker.
+  openrouter-zai:
+    vendor_name: Z.ai
+    assistant_name: GLM
+    key_env: OPENROUTER_API_KEY
+    api: openai-completions
+    upstream: https://openrouter.ai/api/v1
+    auth_style: bearer
+    compat: {thinkingFormat: openrouter}
+    refusal_markers: ["content_filter", "refusal", "sensitive"]
+    untested: true
+
+  openrouter-moonshot:
+    vendor_name: Moonshot AI
+    assistant_name: Kimi
+    key_env: OPENROUTER_API_KEY
+    api: openai-completions
+    upstream: https://openrouter.ai/api/v1
+    auth_style: bearer
+    compat: {thinkingFormat: openrouter}
+    refusal_markers: ["content_filter", "refusal"]
+    untested: true
+
+  # ------------------------------------------------ the built-in test model (free)
+  stub:
+    vendor_name: Stub Labs
+    assistant_name: Stub
+    placeholder_key: stub
+    api: openai-completions
+    upstream: http://127.0.0.1:18765/v1
+    refusal_markers: []
+    notes: "The scripted test model of `aic rehearse` and `aic canary`. Never used for data."
+
+  stub-text:
+    vendor_name: (none)
+    assistant_name: (none)
+    placeholder_key: stub
+    api: text-completions
+    upstream: http://127.0.0.1:18765/v1
+    refusal_markers: []
+    notes: "The stub model as a base model, for testing base-model runs."

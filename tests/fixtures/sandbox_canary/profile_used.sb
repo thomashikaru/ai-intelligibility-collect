@@ -1,0 +1,53 @@
+(version 1)
+;; ai-intelligibility-collect code-setting fence (docs/sandbox.md). Generated; do not hand-edit.
+;; Allow-default, then subtract writes, non-loopback network, and credential reads.
+(allow default)
+
+;; ---------------------------------------------------------------- writes
+;; The workspace, the three run-directory subpaths Pi writes, and the process temp dir.
+;; Everything the agent does that outlives the run has to land in one of these, which is
+;; what makes `workspace.diff` the complete record of the episode. The run directory
+;; itself is not among them: this profile lives there, and every turn re-reads it.
+(deny file-write*)
+(allow file-write*
+  (subpath "/private/tmp/aid-workspaces/aic-canary-ws")
+  (subpath "/private/tmp/aic-canary-run/pi_agent")
+  (subpath "/private/tmp/aic-canary-run/pi_sessions")
+  (subpath "/private/tmp/aic-canary-run/_sim_cwd")
+  (subpath "/private/var/folders/xx/T")
+  (literal "/dev/null")
+  (literal "/dev/zero")
+  (literal "/dev/random")
+  (literal "/dev/urandom")
+  (literal "/dev/stdout")
+  (literal "/dev/stderr")
+  (literal "/dev/dtracehelper")
+  (regex #"^/dev/tty")
+  (regex #"^/dev/fd/"))
+
+;; ---------------------------------------------------------------- reads
+;; Allow-default minus credentials and your own agent config.
+(deny file-read*
+  (subpath "/Users/you/.ssh")
+  (subpath "/Users/you/.aws")
+  (subpath "/Users/you/.claude")
+  (subpath "/Users/you/.config/gh")
+  (subpath "/Users/you/.config/gcloud")
+  (subpath "/Users/you/.netrc")
+  (subpath "/Users/you/.docker/config.json")
+  (subpath "/Users/you/.gnupg")
+  (subpath "/Users/you/.kube")
+  (subpath "/Users/you/.pi"))
+
+;; ---------------------------------------------------------------- network
+;; Loopback only: the key proxy is the run's single egress and it holds the keys.
+;; The three operations are allowed separately and deliberately. `(allow network*
+;; (local ip "localhost:*"))` reads like "loopback only" and is not: the *local* end of
+;; an outbound connection is always on this host, so that one filter re-opens the whole
+;; internet. Measured — under the first draft of this profile the agent's shell fetched
+;; 1.1.1.1 and a Google address while DNS stayed blocked, which is precisely the kind of
+;; rule that looks like protection and provides none.
+(deny network*)
+(allow network-bind (local ip "localhost:*"))
+(allow network-inbound (local ip "localhost:*"))
+(allow network-outbound (remote ip "localhost:*"))

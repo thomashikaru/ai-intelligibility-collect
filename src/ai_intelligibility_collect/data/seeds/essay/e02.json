@@ -1,0 +1,7 @@
+{
+  "seed_id": "e02",
+  "prompt_name": "Community service",
+  "assignment": "Some of your friends perform community service. For example, some tutor elementary school children and others clean up litter. They think helping the community is very important. But other friends of yours think community service takes too much time away from what they need or want to do. \nYour principal is deciding whether to require all students to perform community service. \nWrite a letter to your principal in which you take a position on whether students should be required to perform community service. Support your position with examples.",
+  "assignment_sha256": "722c0c4528888fcb78ef34134d37ff10a41f7177c7659718e0b45ef55e5c5406",
+  "source": "PERSUADE 2.0 (Crossley et al. 2024), `assignment` column, both CSVs; CC BY-NC-SA 4.0"
+}

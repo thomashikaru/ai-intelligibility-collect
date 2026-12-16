@@ -1,0 +1,18 @@
+[
+  {
+    "seed_id": "toy",
+    "name": "statsutil",
+    "url": "https://example.invalid/statsutil",
+    "sha": "0000000000000000000000000000000000000000",
+    "tarball_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "language": "python",
+    "loc": 36,
+    "license": "MIT",
+    "stars": 0,
+    "domain": "small statistics helper library",
+    "install_cmd": "pip install pytest",
+    "test_cmd": "python -m pytest -q",
+    "test_output_summary": "4 failed, 4 passed",
+    "notes": "Phase 4 integration-test seed for tests/fixtures/toy_repo. Not a study condition. The seed metadata must describe the toy repo, not a real seed: an earlier integration run paired this workspace with seed c01's metadata (alichtman/shallow-backup) and the human simulator correctly challenged the mismatch, which derailed the run into two turns of arguing about which repo was checked out. sha and tarball_sha256 are placeholders because init_workspace_from_directory creates the baseline commit at run time."
+  }
+]

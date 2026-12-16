@@ -1,0 +1,16 @@
+{
+  "seed_id": "toy",
+  "name": "statsutil",
+  "url": "https://example.invalid/statsutil",
+  "sha": "0000000000000000000000000000000000000000",
+  "tarball_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "language": "python",
+  "loc": 36,
+  "license": "MIT",
+  "stars": 0,
+  "domain": "small statistics helper library",
+  "install_cmd": "pip install pytest",
+  "test_cmd": "python -m pytest -q",
+  "test_output_summary": "4 failed, 4 passed",
+  "notes": "The rehearsal's code seed (data/rehearsal/toy_repo), not a study condition. Its metadata describes the toy repository itself, so the simulated human's opening message matches what is checked out. sha and tarball_sha256 are placeholders: the baseline commit is made when the workspace is created."
+}

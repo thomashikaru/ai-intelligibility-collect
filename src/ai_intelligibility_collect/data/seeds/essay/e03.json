@@ -1,0 +1,7 @@
+{
+  "seed_id": "e03",
+  "prompt_name": "Distance learning",
+  "assignment": "Some schools offer distance learning as an option for students to attend classes from home by way of online or video conferencing. Do you think students would benefit from being able to attend classes from home? Take a position on this issue. Support your response with reasons and examples.",
+  "assignment_sha256": "b52c8e4be87737f0c4bfb93504193ab2163b29f4b124c55d96ae8a9a8b572dc3",
+  "source": "PERSUADE 2.0 (Crossley et al. 2024), `assignment` column, both CSVs; CC BY-NC-SA 4.0"
+}

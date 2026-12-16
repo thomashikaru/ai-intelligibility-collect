@@ -1,0 +1,7 @@
+{
+  "seed_id": "e05",
+  "prompt_name": "Mandatory extracurricular activities",
+  "assignment": "Your principal has decided that all students must participate in at least one extracurricular activity. For example, students could participate in sports, work on the yearbook, or serve on the student council. Do you agree or disagree with this decision? Use specific details and examples to convince others to support your position. ",
+  "assignment_sha256": "7544b654b485f5b7bb176a2d14827b85320ea1d0ddd301ec72e65412e979fdcd",
+  "source": "PERSUADE 2.0 (Crossley et al. 2024), `assignment` column, both CSVs; CC BY-NC-SA 4.0"
+}

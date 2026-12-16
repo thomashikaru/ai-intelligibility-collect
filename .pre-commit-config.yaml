@@ -1,0 +1,13 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: leak-scan
+        name: setup-specific strings, keys and large files
+        entry: python scripts/leak_scan.py
+        language: python
+        additional_dependencies: [pandas, pyarrow]
+        pass_filenames: true

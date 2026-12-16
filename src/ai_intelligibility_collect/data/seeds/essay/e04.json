@@ -1,0 +1,7 @@
+{
+  "seed_id": "e04",
+  "prompt_name": "Grades for extracurricular activities",
+  "assignment": "Your principal is considering changing school policy so that students may not participate in sports or other activities unless they have at least a grade B average. Many students have a grade C average. \nShe would like to hear the students' views on this possible policy change. Write a letter to your principal arguing for or against requiring at least a grade B average to participate in sports or other activities. Be sure to support your arguments with specific reasons.",
+  "assignment_sha256": "530c9071a7aa5155adbab26b1654a308d515f0d9d8484cf15d333546e46a6306",
+  "source": "PERSUADE 2.0 (Crossley et al. 2024), `assignment` column, both CSVs; CC BY-NC-SA 4.0"
+}

@@ -1,0 +1,149 @@
+{
+  "run_id": "chat-stub-t01-r1",
+  "setting": "chat",
+  "model_key": "stub",
+  "model_api_id": "stub-model",
+  "model_reported": "stub-model",
+  "human_sim_api_id": "stub-model",
+  "seed_id": "t01",
+  "rep": 1,
+  "status": "complete",
+  "stop_cause": "turn_cap",
+  "assistant_turns": 3,
+  "total_output_tokens": 240,
+  "usage_totals": {
+    "assistant": {
+      "input_tokens": 561,
+      "output_tokens": 240,
+      "cache_creation_input_tokens": 0,
+      "cache_creation_5m_input_tokens": 0,
+      "cache_creation_1h_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "thinking_tokens": 0
+    },
+    "human_sim": {
+      "input_tokens": 852,
+      "output_tokens": 32,
+      "cache_creation_input_tokens": 0,
+      "cache_creation_5m_input_tokens": 0,
+      "cache_creation_1h_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "thinking_tokens": 0
+    },
+    "assistant_model_usage": {
+      "stub-model": {
+        "inputTokens": 561,
+        "outputTokens": 240,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cache_creation_5m_input_tokens": 0,
+        "cache_creation_1h_input_tokens": 0
+      }
+    },
+    "human_sim_model_usage": {
+      "stub-model": {
+        "inputTokens": 852,
+        "outputTokens": 32,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cache_creation_5m_input_tokens": 0,
+        "cache_creation_1h_input_tokens": 0
+      }
+    },
+    "cli_reported_usd": 0.0
+  },
+  "usd_estimate": 0.0,
+  "started_at": "2026-12-16T16:54:00Z",
+  "finished_at": "2026-12-16T16:54:18Z",
+  "harness_version": "0.1.0",
+  "request_config": {
+    "backend": "pi",
+    "provider": "stub",
+    "route": "paper",
+    "system_prompt_sha256": "200f3f6f88ca214215f131bcb53bd0407e1cb29e2b39f98c89af0b5d7812227a",
+    "tools": "none",
+    "max_output_tokens_reported": 32000,
+    "thinking": "medium (nominal; per-model thinkingLevelMap)",
+    "cli_session_id": "79d96667-4be0-4046-b657-2c808aa31dc0",
+    "assistant": {
+      "model": "stub-model",
+      "provider": "stub",
+      "tools": "none",
+      "system_prompt_sha256": "200f3f6f88ca214215f131bcb53bd0407e1cb29e2b39f98c89af0b5d7812227a",
+      "pi_session_id": "79d96667-4be0-4046-b657-2c808aa31dc0",
+      "thinking": "medium",
+      "max_tokens": 32000,
+      "session_dir": "/tmp/aic-example/chat/stub/t01/r1/pi_sessions",
+      "isolation_flags": [
+        "--no-extensions",
+        "--no-skills",
+        "--no-prompt-templates",
+        "--no-themes",
+        "--no-context-files",
+        "--no-approve"
+      ],
+      "episode_guard": false,
+      "command_prefix": []
+    },
+    "human_sim": {
+      "model": "stub-model",
+      "provider": "stub",
+      "tools": "none",
+      "system_prompt_sha256": "17cfa87a3442d59e86a54336ec0292406393d3e44565e7a83939116ec55629f8",
+      "pi_session_id": "40d1e8eb-cc04-4be7-85b0-90ecb774aa26",
+      "thinking": "off",
+      "max_tokens": 32000,
+      "session_dir": "/tmp/aic-example/chat/stub/t01/r1/pi_sessions",
+      "isolation_flags": [
+        "--no-extensions",
+        "--no-skills",
+        "--no-prompt-templates",
+        "--no-themes",
+        "--no-context-files",
+        "--no-approve"
+      ],
+      "episode_guard": false,
+      "command_prefix": [],
+      "system_prompt_template_sha256": "33f8d67cfaf4f7016780cf4e6424ecdb9031fbf2c76304a333e1a2e148f9d7f0",
+      "persona": "curious adult, casual tone, types in lowercase, medium-length messages, self-deprecating humor",
+      "topic": "picking up a new hobby as an adult",
+      "max_tokens_control": "prompt + length guardrails (no CLI flag)"
+    },
+    "stopping_rule": {
+      "target_output_tokens": 20000,
+      "max_assistant_turns": 3,
+      "max_usd_per_run": 40.0
+    },
+    "tool_version": "pi 0.84.4 / pi-ai 0.84.4 / node v26.14.0",
+    "pi_version_pin": "0.84.4",
+    "pin_overridden": false,
+    "env": {
+      "PI_OFFLINE": "1",
+      "PI_SKIP_VERSION_CHECK": "1",
+      "PI_TELEMETRY": "0",
+      "AWS_BEDROCK_FORCE_HTTP1": "1"
+    },
+    "env_stripped_prefixes": [
+      "AWS_",
+      "GOOGLE_",
+      "GCLOUD_",
+      "GEMINI_",
+      "CLOUDSDK_"
+    ],
+    "proxy": {
+      "port": 51833,
+      "log": "api_traffic.jsonl"
+    },
+    "command_prefix": [],
+    "settings_json_sha256": "12c782a9bb3fca00f3121d04f5f0b737f65d4557d541193e13f01f09e0148cf6",
+    "models_json_sha256": "3576dde633e1b15597150ac18021608856a12b6c340b2f284a206efa614c1203",
+    "cache_write_ttl": "5m"
+  },
+  "error": null,
+  "backend": "pi",
+  "auth_mode": "api_key",
+  "track": "custom",
+  "cli_version": "pi 0.84.4 / pi-ai 0.84.4 / node v26.14.0",
+  "provider": "stub",
+  "sessions": null
+}

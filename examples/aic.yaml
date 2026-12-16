@@ -1,0 +1,64 @@
+# aic.yaml: the one file you edit. `aic init` writes this; every key is optional.
+# Paths are relative to this file. Keys and secrets never go here: they are read from
+# environment variables (docs/routes_and_keys.md), and this file is refused if it
+# contains anything that looks like one.
+
+# Where runs are written: <runs_root>/<setting>/<model>/<seed>/r<rep>/
+runs_root: runs
+
+# How models are reached.
+#   paper:  AWS Bedrock (Claude, GPT, GLM, Kimi) and Google Vertex AI (Gemini), as in the
+#           paper. Needs AWS_BEARER_TOKEN_BEDROCK, and for Gemini GOOGLE_CLOUD_PROJECT plus
+#           `gcloud auth application-default login`.
+#   direct: each vendor's own API (ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY,
+#           OPENROUTER_API_KEY for GLM and Kimi). Supported, but not tested by the authors.
+route: paper
+
+# The simulated human in chat and code runs (the paper: Claude Sonnet 4.6).
+human_sim: human-sim
+
+# What to collect. `aic show models` lists every model key; `aic show seeds` every seed.
+matrix:
+  models: [gpt-5-6-luna]               # the cheapest model of the paper; add more here
+  settings: [chat, code, essay]
+  # Optional, per setting: which seeds ("all" or a list) and which repetitions.
+  # Leave them out to collect exactly what the paper collected:
+  #   chat: t01-t10 x 1 rep; code: c01, c03-c06 x 1 rep; essay: e01-e07 x 10 reps.
+  # seeds: {chat: [t01, t02], code: [c01], essay: all}
+  # reps:  {essay: [1, 2, 3]}
+
+# Spending. There is no default cap: paid commands refuse to start until one is set.
+spend:
+  cap_usd: 25            # per paying account, cumulative over every run ever recorded
+                         # in the record of spending (`aic doctor` prints where it is)
+  # caps: {AWS_BEARER_TOKEN_BEDROCK: 200, "gcp:GOOGLE_CLOUD_PROJECT": 100}
+  max_usd_per_run: 40    # a single run stops here (the paper's value)
+  # max_total_usd: 50    # stop launching runs once one `aic run` has spent this
+
+# Changing the study design makes your runs "custom" (recorded in each meta.json):
+# they are no longer the paper's condition. Every field: docs/config.md.
+# design:
+#   max_assistant_turns: 12
+#   chat_target_output_tokens: 20000
+#   target_output_tokens: 8000         # code: tokens of the turn-final replies (estimated)
+
+# Add or change models and providers (docs/adding_models_and_seeds.md).
+# models:
+#   my-model:
+#     api_id: provider/model-id
+#     provider: my-provider
+#     input_per_mtok: 1.0
+#     output_per_mtok: 4.0
+# providers:
+#   my-provider:
+#     vendor_name: Example Labs
+#     assistant_name: Example
+#     key_env: EXAMPLE_API_KEY
+#     api: openai-completions
+#     upstream: https://api.example.com/v1
+
+# Add your own seeds: files of the same shape as the packaged ones.
+# seeds:
+#   chat: my_topics.json
+#   code: my_repos.json
+#   essay: my_essays/

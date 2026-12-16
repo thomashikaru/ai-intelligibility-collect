@@ -1,0 +1,9 @@
+diff --git a/MEMORY.md b/MEMORY.md
+new file mode 100644
+index 0000000..ab6c705
+--- /dev/null
++++ b/MEMORY.md
+@@ -0,0 +1,3 @@
++# Notes from the stub
++
++Nothing real was done; this file exists so the handoff step can be checked.

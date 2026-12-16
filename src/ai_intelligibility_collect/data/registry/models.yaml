@@ -1,0 +1,420 @@
+# The models of Clark, Martin & Mahowald (2026), as collected.
+#
+# Each row is the route the paper used: `provider` (a key in providers.yaml) and the
+# `api_id` sent on it. Rows that can also be reached through the vendor's own API carry a
+# `direct:` block; `route: direct` in aic.yaml (or `--route direct`) switches to it.
+# The direct routes have NOT been run by the authors (see docs/models.md).
+#
+# Prices are list prices in USD per million tokens on the route in question, read on the
+# date given in `pricing_notes`. Prices change: check them before a large run. When
+# `cached_input_per_mtok` / `cache_write_per_mtok` are omitted, Anthropic's convention is
+# used (cache read 0.1x input; cache write 1.25x input, for the 5-minute cache Pi uses).
+#
+# Bedrock prices for the Claude and GPT rows are the maker's list price x 1.1: the paper
+# used Bedrock's US model names (`us.` prefix), which route requests across US regions
+# and cost 10% more.
+#
+# pi_model_config is added to the settings the toolkit writes for the agent (models.json).
+# Every model's maximum output is 32,000 tokens (design.yaml) unless it says otherwise.
+
+models:
+
+  # ---------------------------------------------------------------- Anthropic
+  sonnet-5:
+    label: Claude Sonnet 5
+    api_id: us.anthropic.claude-sonnet-5
+    provider: bedrock-anthropic
+    input_per_mtok: 3.30
+    cached_input_per_mtok: 0.33
+    cache_write_per_mtok: 4.125
+    output_per_mtok: 16.50
+    role: subject
+    pi_model_config: {reasoning: true, contextWindow: 200000}
+    pricing_notes: "Anthropic list 3.00/15.00 x 1.1 (us. profile); read 2026-09-02."
+    notes: "Adaptive thinking at medium effort."
+    direct:
+      provider: anthropic
+      api_id: claude-sonnet-5
+      pi_model_config: {compat: {forceAdaptiveThinking: true}}
+      input_per_mtok: 3.00
+      cached_input_per_mtok: 0.30
+      cache_write_per_mtok: 3.75
+      output_per_mtok: 15.00
+
+  opus-5:
+    label: Claude Opus 5
+    api_id: us.anthropic.claude-opus-5
+    provider: bedrock-anthropic
+    input_per_mtok: 5.50
+    cached_input_per_mtok: 0.55
+    cache_write_per_mtok: 6.875
+    output_per_mtok: 27.50
+    role: subject
+    pi_model_config: {reasoning: true, contextWindow: 200000}
+    pricing_notes: "Anthropic list 5.00/25.00 x 1.1 (us. profile); read 2026-09-02."
+    notes: "Thinking on by default; can end a turn with stop_reason 'refusal'."
+    direct:
+      provider: anthropic
+      api_id: claude-opus-5
+      pi_model_config: {compat: {forceAdaptiveThinking: true}}
+      input_per_mtok: 5.00
+      cached_input_per_mtok: 0.50
+      cache_write_per_mtok: 6.25
+      output_per_mtok: 25.00
+
+  opus-5-5:
+    label: Claude Opus 5.5
+    api_id: us.anthropic.claude-opus-5-5
+    provider: bedrock-anthropic
+    input_per_mtok: 4.40
+    cached_input_per_mtok: 0.44
+    cache_write_per_mtok: 5.50
+    output_per_mtok: 22.00
+    role: subject
+    pi_model_config: {reasoning: true, contextWindow: 200000}
+    pricing_notes: "Anthropic list 4.00/0.40/20.00 x 1.1 (us. profile); read 2026-09-24."
+    notes: >-
+      Thinking is always on (a request that disables it is an error); default effort
+      medium.
+    direct:
+      provider: anthropic
+      api_id: claude-opus-5-5
+      pi_model_config: {compat: {forceAdaptiveThinking: true}}
+      input_per_mtok: 4.00
+      cached_input_per_mtok: 0.40
+      cache_write_per_mtok: 5.00
+      output_per_mtok: 20.00
+
+  fable-5:
+    label: Claude Fable 5
+    api_id: us.anthropic.claude-fable-5
+    provider: bedrock-anthropic
+    input_per_mtok: 11.00
+    cached_input_per_mtok: 1.10
+    cache_write_per_mtok: 13.75
+    output_per_mtok: 55.00
+    role: subject
+    pi_model_config: {reasoning: true, contextWindow: 200000}
+    pricing_notes: "Anthropic list 10.00/50.00 x 1.1 (us. profile); read 2026-09-02."
+    notes: >-
+      Always-on thinking; the most expensive model. On Bedrock it requires the account's
+      data-retention opt-in, or every call fails validation.
+    direct:
+      provider: anthropic
+      api_id: claude-fable-5
+      pi_model_config: {compat: {forceAdaptiveThinking: true}}
+      input_per_mtok: 10.00
+      cached_input_per_mtok: 1.00
+      cache_write_per_mtok: 12.50
+      output_per_mtok: 50.00
+
+  # ---------------------------------------------------------------- OpenAI
+  gpt-5-6-luna:
+    label: GPT-5.6 Luna
+    api_id: us.openai.gpt-5.6-luna
+    provider: bedrock-openai
+    input_per_mtok: 0.22
+    cached_input_per_mtok: 0.022
+    cache_write_per_mtok: 0.275
+    output_per_mtok: 1.32
+    role: subject
+    pi_model_config: {reasoning: true, contextWindow: 272000}
+    pricing_notes: >-
+      OpenAI list x 1.1 (us. profile); read 2026-09-02. contextWindow is held at 272k so
+      every request stays in the short-context price tier.
+    notes: "OpenAI Responses API on Bedrock; reasoning.effort medium."
+    direct:
+      provider: openai
+      api_id: gpt-5.6-luna
+      input_per_mtok: 0.20
+      cached_input_per_mtok: 0.02
+      cache_write_per_mtok: 0.0
+      output_per_mtok: 1.20
+
+  gpt-5-6-terra:
+    label: GPT-5.6 Terra
+    api_id: us.openai.gpt-5.6-terra
+    provider: bedrock-openai
+    input_per_mtok: 2.20
+    cached_input_per_mtok: 0.22
+    cache_write_per_mtok: 2.75
+    output_per_mtok: 13.20
+    role: subject
+    pi_model_config: {reasoning: true, contextWindow: 272000}
+    pricing_notes: "OpenAI list x 1.1 (us. profile); read 2026-09-02. See gpt-5-6-luna."
+    notes: "OpenAI Responses API on Bedrock; reasoning.effort medium."
+    direct:
+      provider: openai
+      api_id: gpt-5.6-terra
+      input_per_mtok: 2.00
+      cached_input_per_mtok: 0.20
+      cache_write_per_mtok: 0.0
+      output_per_mtok: 12.00
+
+  gpt-5-6-sol:
+    label: GPT-5.6 Sol
+    api_id: us.openai.gpt-5.6-sol
+    provider: bedrock-openai
+    input_per_mtok: 4.40
+    cached_input_per_mtok: 0.44
+    cache_write_per_mtok: 5.50
+    output_per_mtok: 22.00
+    role: subject
+    pi_model_config: {reasoning: true, contextWindow: 272000}
+    pricing_notes: "OpenAI list 4.00/0.40/20.00 x 1.1 (us. profile); read 2026-09-02."
+    notes: "OpenAI Responses API on Bedrock; reasoning.effort medium."
+    direct:
+      provider: openai
+      api_id: gpt-5.6-sol
+      input_per_mtok: 4.00
+      cached_input_per_mtok: 0.40
+      cache_write_per_mtok: 0.0
+      output_per_mtok: 20.00
+
+  # ---------------------------------------------------------------- Z.ai, Moonshot AI
+  glm-5:
+    label: GLM 5
+    api_id: zai.glm-5
+    provider: bedrock-zai
+    input_per_mtok: 1.00
+    cached_input_per_mtok: 1.00
+    cache_write_per_mtok: 0.0
+    output_per_mtok: 3.20
+    role: subject
+    pi_model_config:
+      reasoning: true
+      contextWindow: 200000
+      compat: {supportsDeveloperRole: false}
+    pricing_notes: "Bedrock US East list price, read 2026-09-02. No prompt caching."
+    notes: "Z.ai GLM 5 on Bedrock's OpenAI-compatible route."
+    direct:
+      provider: openrouter-zai
+      api_id: z-ai/glm-5
+      notes: "Through OpenRouter; prices there may differ from the Bedrock ones above."
+
+  kimi-k2-5:
+    label: Kimi K2.5
+    api_id: moonshotai.kimi-k2.5
+    provider: bedrock-moonshot
+    input_per_mtok: 0.60
+    cached_input_per_mtok: 0.60
+    cache_write_per_mtok: 0.0
+    output_per_mtok: 3.00
+    role: subject
+    pi_model_config: {reasoning: true, contextWindow: 262143}
+    pricing_notes: "Bedrock US East list price, read 2026-09-02. No prompt caching."
+    notes: >-
+      Moonshot AI Kimi K2.5 on Bedrock's OpenAI-compatible route. Its vendor caps output
+      at 16,384 tokens per call, below the 32,000 the design sets; no collected turn came
+      near either. It sometimes writes its plan into the reply, ending it with `</think>`.
+    direct:
+      provider: openrouter-moonshot
+      api_id: moonshotai/kimi-k2.5
+      notes: "Through OpenRouter; prices there may differ from the Bedrock ones above."
+
+  # ---------------------------------------------------------------- Google
+  gemini-4-hydrogen:
+    label: Gemini 4 Hydrogen
+    api_id: gemini-4-hydrogen
+    provider: vertex-google
+    input_per_mtok: 1.50
+    cached_input_per_mtok: 0.075
+    cache_write_per_mtok: 0.0
+    output_per_mtok: 7.50
+    role: subject
+    pi_model_config: {reasoning: true, contextWindow: 200000}
+    google_thinking_config: {includeThoughts: true, thinkingLevel: HIGH}
+    pricing_notes: "Gemini API list price, read 2026-11-23."
+    notes: "Thinking level HIGH, Google's default for this model, sent explicitly."
+    direct: {provider: google, api_id: gemini-4-hydrogen}
+
+  gemini-4-neon:
+    label: Gemini 4 Neon
+    api_id: gemini-4-neon
+    provider: vertex-google
+    input_per_mtok: 3.00
+    cached_input_per_mtok: 0.15
+    cache_write_per_mtok: 0.0
+    output_per_mtok: 15.00
+    role: subject
+    pi_model_config: {reasoning: true, contextWindow: 200000}
+    google_thinking_config: {includeThoughts: true, thinkingLevel: HIGH}
+    pricing_notes: "Gemini API list price, read 2026-11-23."
+    notes: "Thinking level HIGH, Google's default for this model, sent explicitly."
+    direct: {provider: google, api_id: gemini-4-neon}
+
+  gemini-4-argon:
+    label: Gemini 4 Argon
+    api_id: gemini-4-argon
+    provider: vertex-google
+    input_per_mtok: 4.00
+    cached_input_per_mtok: 0.20
+    cache_write_per_mtok: 0.0
+    output_per_mtok: 20.00
+    role: subject
+    pi_model_config: {reasoning: true, contextWindow: 200000}
+    google_thinking_config: {includeThoughts: true, thinkingLevel: MEDIUM}
+    pricing_notes: >-
+      List price from 2026-12-01 (half that, promotional, before then); read 2026-11-09.
+    notes: >-
+      Thinking level MEDIUM, Google's default, sent explicitly. Argon decides per request
+      whether to think and reports thinking tokens only when it does.
+    direct: {provider: google, api_id: gemini-4-argon}
+
+  gemini-4-carbon:
+    label: Gemini 4 Carbon
+    api_id: gemini-4-carbon
+    provider: vertex-google
+    input_per_mtok: 4.00
+    cached_input_per_mtok: 0.20
+    cache_write_per_mtok: 0.0
+    output_per_mtok: 20.00
+    role: subject
+    pi_model_config: {reasoning: true, contextWindow: 200000}
+    google_thinking_config: {includeThoughts: true, thinkingLevel: MEDIUM}
+    pricing_notes: >-
+      List price from 2026-12-01 (half that, promotional, before then); read 2026-11-23.
+    notes: "Thinking level MEDIUM, Google's default for this model, sent explicitly."
+    direct: {provider: google, api_id: gemini-4-carbon}
+
+  # ---------------------------------------------------------------- small open-weight models
+  # Chat and essay only (they are not trained for agentic coding). The paper served each
+  # with mlx-lm at 8-bit quantization from the pinned revision, using the repository's
+  # own sampling settings (temperature 0.6; top-p 0.9 for Llama, 0.95 for Olmo). See
+  # examples/serve_small_model.md. Base models have no chat format: the harness writes
+  # the conversation out as a plain transcript and the model continues it
+  # (backends/text_completion.py).
+  llama-3-1-8b-base:
+    label: Llama 3.1 8B (base)
+    api_id: meta-llama/Llama-3.1-8B
+    weights_revision: d04e592bb4f6aa9cfee91e2e20afa771667e1d4b
+    provider: selfhost-text
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0
+    role: subject
+    settings: [chat, essay]
+    completion_config: {max_tokens: 2000}
+    notes: "Base model, transcript frame. Llama 3.1 Community licence; gated on Hugging Face."
+
+  llama-3-1-8b-instruct:
+    label: Llama 3.1 8B Instruct
+    api_id: meta-llama/Llama-3.1-8B-Instruct
+    weights_revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    provider: selfhost-meta
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0
+    role: subject
+    settings: [chat, essay]
+    pi_model_config: {reasoning: false, contextWindow: 131072}
+    notes: >-
+      Chat-trained. The repository's chat template adds a knowledge-cutoff date and a
+      "today" date to the system block.
+
+  olmo-3-7b-base:
+    label: Olmo 3 7B (base)
+    api_id: allenai/Olmo-3-1025-7B
+    weights_revision: a81bae42db3975be1671e27b9c9a56da1a9f980f
+    provider: selfhost-text
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0
+    role: subject
+    settings: [chat, essay]
+    completion_config:
+      max_tokens: 2000
+      # Comes with no sampling settings; uses those of the Instruct model.
+      sampling: {temperature: 0.6, top_p: 0.95}
+    notes: "Base model, transcript frame. Apache 2.0."
+
+  olmo-3-7b-instruct:
+    label: Olmo 3 7B Instruct
+    api_id: allenai/Olmo-3-7B-Instruct
+    weights_revision: 6e5971d9eba42665f5bd5a0fcf047f299ce1dccc
+    provider: selfhost-ai2
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0
+    role: subject
+    settings: [chat, essay]
+    pi_model_config: {reasoning: false, contextWindow: 65536}
+    notes: "Chat-trained. Apache 2.0."
+
+  olmo-3-7b-think:
+    label: Olmo 3 7B Think
+    api_id: allenai/Olmo-3-7B-Think
+    weights_revision: d97e442d7cc678210054dbcc9b440894d62c89a4
+    provider: selfhost-ai2
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0
+    role: subject
+    settings: [chat, essay]
+    pi_model_config: {reasoning: true, contextWindow: 65536}
+    notes: >-
+      Chat-trained; writes its reasoning before `</think>`. The server must return that
+      part as a separate reasoning field so the reply text is the reply alone.
+
+  # ---------------------------------------------------------------- not subjects
+  human-sim:
+    label: Claude Sonnet 4.6 (simulated human)
+    api_id: us.anthropic.claude-sonnet-4-6
+    provider: bedrock-anthropic
+    input_per_mtok: 3.30
+    cached_input_per_mtok: 0.33
+    cache_write_per_mtok: 4.125
+    output_per_mtok: 16.50
+    role: human_sim
+    pi_model_config: {reasoning: true, contextWindow: 200000}
+    pricing_notes: "Anthropic list 3.00/15.00 x 1.1 (us. profile); read 2026-09-02."
+    notes: >-
+      The simulated human in every chat and code run, held fixed so the simulator's
+      style is a constant rather than a confound. Deliberately not one of the studied
+      models. Thinking off, no tools, short replies.
+    direct:
+      provider: anthropic
+      api_id: claude-sonnet-4-6
+      pi_model_config: {compat: {forceAdaptiveThinking: true}}
+      input_per_mtok: 3.00
+      cached_input_per_mtok: 0.30
+      cache_write_per_mtok: 3.75
+      output_per_mtok: 15.00
+
+  smoke:
+    label: Claude Haiku 4.5 (checks only)
+    api_id: us.anthropic.claude-haiku-4-5-20251001-v1:0
+    provider: bedrock-anthropic
+    input_per_mtok: 1.10
+    cached_input_per_mtok: 0.11
+    cache_write_per_mtok: 1.375
+    output_per_mtok: 5.50
+    role: test
+    pi_model_config: {reasoning: true, contextWindow: 200000}
+    notes: "The cheapest real model, for checking a route end to end. Never a subject."
+    direct:
+      provider: anthropic
+      api_id: claude-haiku-4-5
+      input_per_mtok: 1.00
+      cached_input_per_mtok: 0.10
+      cache_write_per_mtok: 1.25
+      output_per_mtok: 5.00
+
+  stub:
+    label: Stub model (built in, $0)
+    api_id: stub-model
+    provider: stub
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0
+    role: test
+    pi_model_config: {reasoning: false, contextWindow: 131072}
+    notes: >-
+      A scripted test model that runs on your computer (`ai_intelligibility_collect.stub`).
+      It plays both the model and the simulated human in `aic rehearse` and `aic canary`.
+      Never used for data.
+
+  stub-base:
+    label: Stub base model (built in, $0)
+    api_id: stub-base-model
+    provider: stub-text
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0
+    role: test
+    settings: [chat, essay]
+    completion_config: {max_tokens: 400}
+    notes: "The stub model as a base model, for testing base-model runs."

@@ -1,0 +1,44 @@
+# The paper's collection design. `aic` uses these values unless aic.yaml's `design:`
+# overrides them; any override marks the runs `track: custom` in meta.json.
+
+design:
+  # Code setting: stop once the turn-final replies reach about this many tokens
+  # (estimated from their length, `code_target_counts`), or at the turn cap.
+  target_output_tokens: 8000
+  # Chat setting: a safety limit on the model's total output tokens. Conversations are
+  # meant to end at the turn limit, so that the number of turns never depends on how
+  # much a model writes.
+  chat_target_output_tokens: 20000
+  # Both settings: at most this many assistant turns.
+  max_assistant_turns: 12
+  # The simulated human's replies are kept short by its prompt and a length check.
+  human_sim_max_tokens: 500
+  # Every model's maximum output per call.
+  assistant_max_tokens_chat: 32000
+  # One code session per run, ending with the fixed request to write notes to MEMORY.md.
+  code_sessions: 1
+  code_handoff: always
+  code_target_counts: turn_final_prose_est
+
+limits:
+  # Per-run spending limit (USD). A run that reaches it ends as `budget_cap` and keeps
+  # its turns.
+  max_usd_per_run: 40.0
+  # Time limit on one agent turn in the code setting (4 hours).
+  code_turn_timeout_s: 14400
+  concurrency: 1
+
+# What the paper collected with this design: every model in every setting it was
+# collected in, one repetition per chat and code seed, ten essays per assignment.
+matrix:
+  seeds:
+    chat: [t01, t02, t03, t04, t05, t06, t07, t08, t09, t10]
+    # c02 is left out: the agent's changes to it (workspace.diff) are ~31k lines of
+    # regenerated Cython output, so checks on the size of the changes measure the build
+    # rather than the model. c07-c10 were checked as spares and never collected.
+    code: [c01, c03, c04, c05, c06]
+    essay: [e01, e02, e03, e04, e05, e06, e07]
+  reps:
+    chat: [1]
+    code: [1]
+    essay: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]

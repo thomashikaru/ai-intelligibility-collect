@@ -1,0 +1,60 @@
+[project]
+name = "ai-intelligibility-collect"
+version = "0.1.0"
+description = "Collect chat, coding-agent and essay samples from many LLMs under one harness, as in 'Why is AI-generated language so hard to understand?'"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "src/ai_intelligibility_collect/data/seeds/LICENSE-PERSUADE.md"]
+requires-python = ">=3.11"
+authors = [{ name = "Thomas Hikaru Clark" }, { name = "Matias B. Martin" }, { name = "Kyle Mahowald" }]
+keywords = ["llm", "data-collection", "coding-agents", "user-simulation", "linguistics"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6",
+    "httpx>=0.28",          # the key proxy and the base-model client
+    "platformdirs>=4",      # where the spend ledger, attestation and caches live
+    "google-auth[requests]>=2.30",  # Vertex AI only: tokens from application-default credentials
+]
+
+[project.optional-dependencies]
+parquet = ["pandas>=2.2", "pyarrow>=15"]   # `aic export -o replies.parquet`
+
+[project.scripts]
+aic = "ai_intelligibility_collect.cli:main"
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2610.29162"
+"Feature toolkit" = "https://github.com/thomashikaru/ai-intelligibility"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_intelligibility_collect"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["tests/fixtures", "_ref", "_reftests"]
+markers = [
+    "pi: drives the pinned Pi agent against the stub model (needs Node; `aic install-agent`)",
+    "macos: needs the macOS sandbox (sandbox-exec)",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+extend-exclude = ["_ref", "_reftests", "tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008"]
